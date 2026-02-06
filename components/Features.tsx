@@ -1,5 +1,6 @@
 import React from 'react';
 import { FlaskConical, Clock, Library } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const FeatureCard: React.FC<{ 
   icon: React.ReactNode; 
@@ -19,24 +20,25 @@ const FeatureCard: React.FC<{
 );
 
 const Features: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section className="bg-warm-bg py-16 px-4">
       <div className="max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <FeatureCard 
             icon={<FlaskConical size={24} />}
-            title="عملي مقابل نظري"
-            description="نركز على التطبيق العملي للحالات المرضية الحقيقية بدلاً من الاكتفاء بالسرد النظري المجرد."
+            title={t('features.practicalTitle')}
+            description={t('features.practicalDesc')}
           />
           <FeatureCard 
             icon={<Clock size={24} />}
-            title="تحديثات علمية"
-            description="المحتوى محدث وفق آخر توصيات المنظمات الصحية العالمية لعام 2024."
+            title={t('features.updatesTitle')}
+            description={t('features.updatesDesc')}
           />
           <FeatureCard 
             icon={<Library size={24} />}
-            title="مصادر ومراجع"
-            description="مكتبة شاملة من النماذج والجداول الغذائية الجاهزة للاستخدام في عيادتك فوراً."
+            title={t('features.sourcesTitle')}
+            description={t('features.sourcesDesc')}
           />
         </div>
       </div>

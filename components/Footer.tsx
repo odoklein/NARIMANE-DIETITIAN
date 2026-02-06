@@ -1,7 +1,9 @@
 import React from 'react';
 import { Sprout, Mail, Phone, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Footer: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <footer className="bg-[#171412] text-white py-12 px-4 border-t border-white/10">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -11,25 +13,25 @@ const Footer: React.FC = () => {
             <div className="text-primary">
               <Sprout size={32} />
             </div>
-            <h2 className="text-xl font-bold">Clinical Nutrition</h2>
+            <h2 className="text-xl font-bold">{t('nav.siteTitle')}</h2>
           </div>
           <p className="text-gray-400 max-w-sm text-sm leading-relaxed">
-            منصتك الأولى لتعلم التغذية السريرية والطبية بأسلوب عملي واحترافي. نسعى لرفع مستوى الوعي الصحي في الوطن العربي.
+            {t('footer.tagline')}
           </p>
         </div>
         
         <div>
-          <h4 className="font-bold text-lg mb-4 text-primary">روابط سريعة</h4>
+          <h4 className="font-bold text-lg mb-4 text-primary">{t('footer.quickLinks')}</h4>
           <ul className="space-y-2 text-sm text-gray-400">
-            <li><a href="#" className="hover:text-white transition-colors">عن المدرب</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">منهج الدورة</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">الأسئلة الشائعة</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">سياسة الخصوصية</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">{t('footer.aboutInstructor')}</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">{t('footer.curriculum')}</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">{t('footer.faq')}</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">{t('footer.privacy')}</a></li>
           </ul>
         </div>
         
         <div>
-          <h4 className="font-bold text-lg mb-4 text-primary">تواصل معنا</h4>
+          <h4 className="font-bold text-lg mb-4 text-primary">{t('footer.contact')}</h4>
           <ul className="space-y-3 text-sm text-gray-400">
             <li className="flex items-center gap-2">
               <Mail size={16} />
@@ -41,14 +43,14 @@ const Footer: React.FC = () => {
             </li>
             <li className="flex items-center gap-2">
               <MapPin size={16} />
-              <span>مدينة الكويت، الكويت</span>
+              <span>{t('footer.location')}</span>
             </li>
           </ul>
         </div>
       </div>
       
       <div className="max-w-[1200px] mx-auto mt-12 pt-8 border-t border-white/10 text-center text-gray-500 text-sm">
-        <p>© 2024 Clinical Nutrition Course. جميع الحقوق محفوظة.</p>
+        <p>{t('footer.copyright')}</p>
       </div>
     </footer>
   );

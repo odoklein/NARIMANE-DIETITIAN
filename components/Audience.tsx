@@ -1,5 +1,6 @@
 import React from 'react';
 import { Stethoscope, Pill, Trophy, Infinity as InfinityIcon, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const AudienceItem: React.FC<{
   icon: React.ReactNode;
@@ -23,55 +24,53 @@ const OutcomeItem: React.FC<{ text: string }> = ({ text }) => (
 );
 
 const Audience: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section className="bg-background-light py-16 px-4">
       <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row gap-12">
-        
-        {/* Audience Column */}
         <div className="flex-1">
           <h3 className="text-2xl font-bold text-[#171412] mb-8 border-b-2 border-primary/20 pb-4 inline-block">
-            لمن هذه الدورة؟
+            {t('audience.title')}
           </h3>
           <div className="space-y-6">
             <AudienceItem 
               icon={<Stethoscope size={24} />}
-              text="الأطباء وطلبة الطب"
+              text={t('audience.doctors')}
               bgColor="bg-blue-100"
               iconColor="text-blue-600"
             />
             <AudienceItem 
               icon={<Pill size={24} />}
-              text="الصيادلة"
+              text={t('audience.pharmacists')}
               bgColor="bg-green-100"
               iconColor="text-green-600"
             />
             <AudienceItem 
               icon={<Trophy size={24} />}
-              text="المدربون الرياضيون والكوتش"
+              text={t('audience.coaches')}
               bgColor="bg-orange-100"
               iconColor="text-orange-600"
             />
             
             <div className="mt-6 flex items-center gap-2 text-primary bg-primary/5 p-3 rounded border border-primary/20 w-fit">
               <InfinityIcon size={20} />
-              <span className="text-sm font-bold">لا حدود للتخصص - متاحة لكل مهتم بالمجال الصحي</span>
+              <span className="text-sm font-bold">{t('audience.noLimit')}</span>
             </div>
           </div>
         </div>
 
-        {/* Outcomes Column */}
         <div className="flex-1 bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
-          <h3 className="text-2xl font-bold text-[#171412] mb-6">المخرجات المهنية</h3>
+          <h3 className="text-2xl font-bold text-[#171412] mb-6">{t('audience.outcomesTitle')}</h3>
           <ul className="space-y-4">
-            <OutcomeItem text="القدرة على تقييم الحالة التغذوية للمريض بشكل احترافي." />
-            <OutcomeItem text="تصميم خطط غذائية مخصصة لمختلف الحالات المرضية." />
-            <OutcomeItem text="مهارات التواصل الفعال مع المرضى وتحفيزهم." />
-            <OutcomeItem text="فهم التداخلات بين الغذاء والدواء." />
-            <OutcomeItem text="إدارة عيادة التغذية الخاصة بك بنجاح." />
+            <OutcomeItem text={t('audience.outcome1')} />
+            <OutcomeItem text={t('audience.outcome2')} />
+            <OutcomeItem text={t('audience.outcome3')} />
+            <OutcomeItem text={t('audience.outcome4')} />
+            <OutcomeItem text={t('audience.outcome5')} />
           </ul>
           <div className="mt-8">
             <button className="w-full bg-secondary hover:bg-[#6a2e14] text-white py-3 rounded-lg font-bold transition-colors shadow-sm">
-              عرض تفاصيل المنهج كاملة
+              {t('audience.ctaCurriculum')}
             </button>
           </div>
         </div>

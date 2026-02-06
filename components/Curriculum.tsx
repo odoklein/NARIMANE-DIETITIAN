@@ -1,5 +1,6 @@
 import React from 'react';
 import { Dumbbell, Baby, HeartPulse, Flower2, Stethoscope, Scale } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Topic: React.FC<{
   icon: React.ReactNode;
@@ -18,44 +19,45 @@ const Topic: React.FC<{
 );
 
 const Curriculum: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section className="bg-white py-16 px-4">
       <div className="max-w-[1200px] mx-auto">
         <div className="text-center mb-16">
-          <span className="text-primary font-bold tracking-wider uppercase text-sm">محتوى الدورة</span>
-          <h2 className="text-[#171412] text-3xl md:text-4xl font-bold mt-2">ماذا ستتعلم في هذا البرنامج؟</h2>
+          <span className="text-primary font-bold tracking-wider uppercase text-sm">{t('curriculum.label')}</span>
+          <h2 className="text-[#171412] text-3xl md:text-4xl font-bold mt-2">{t('curriculum.title')}</h2>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <Topic 
             icon={<Dumbbell size={24} />}
-            title="تغذية الرياضيين"
-            description="تصميم البرامج الغذائية للرياضيين، المكملات، وزيادة الأداء البدني."
+            title={t('curriculum.sports')}
+            description={t('curriculum.sportsDesc')}
           />
           <Topic 
             icon={<Baby size={24} />}
-            title="طب الأطفال والتغذية"
-            description="أساسيات نمو الطفل، التعامل مع السمنة لدى الأطفال، وحالات سوء التغذية."
+            title={t('curriculum.pediatric')}
+            description={t('curriculum.pediatricDesc')}
           />
           <Topic 
             icon={<HeartPulse size={24} />}
-            title="الأمراض المزمنة"
-            description="إدارة السكري، الضغط، الكوليسترول، وأمراض الكلى غذائياً."
+            title={t('curriculum.chronic')}
+            description={t('curriculum.chronicDesc')}
           />
           <Topic 
             icon={<Flower2 size={24} />}
-            title="صحة المرأة والحامل"
-            description="التغذية خلال الحمل، الرضاعة، وتكيس المبايض."
+            title={t('curriculum.women')}
+            description={t('curriculum.womenDesc')}
           />
           <Topic 
             icon={<Stethoscope size={24} />}
-            title="الجهاز الهضمي"
-            description="القولون العصبي، حساسية الطعام، ومشاكل الهضم الشائعة."
+            title={t('curriculum.digestive')}
+            description={t('curriculum.digestiveDesc')}
           />
           <Topic 
             icon={<Scale size={24} />}
-            title="إدارة الوزن"
-            description="استراتيجيات نزول الوزن، ثبات الوزن، والتعامل النفسي مع العميل."
+            title={t('curriculum.weight')}
+            description={t('curriculum.weightDesc')}
           />
         </div>
       </div>
