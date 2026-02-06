@@ -6,7 +6,7 @@ const Instructor: React.FC = () => {
     <section className="bg-white py-16 px-4">
       <div className="max-w-[960px] mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-secondary text-3xl font-bold mb-4">المدرب والخبير</h2>
+          <h2 className="text-secondary text-3xl font-bold mb-4">المدربة والخبيرة</h2>
           <div className="w-20 h-1 bg-primary mx-auto rounded-full"></div>
         </div>
         
@@ -16,7 +16,7 @@ const Instructor: React.FC = () => {
             <div className="relative shrink-0">
               <div 
                 className="w-40 h-40 rounded-full bg-cover bg-center border-4 border-white shadow-lg"
-                style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAoQulD4YuQVG0cVuC8tKm90EtVEAYj5LPP5SD0XQkfZXwcOFida85j-nxMrRHlCjjWmoxedE54VPt1biZi9s_AFC6KMtmvipBaxO1RtUy3yLCUqoMhbFvQfMvBLweedYCzGO5CNbqG7-wOPKz3gpFto1oR1npx4Ml6Z00ws8Uq4QAtrLnETVp2oZFv3fyUg7zwIZLTp5HAiDS9rRhycFtBedJt9-jYKgLPawOcu_0SsY3zmPoWDt2Qo7_GwvoUO1eY2lhp4WPIfOjC")' }}
+                style={{ backgroundImage: 'url("/instructor-narimane.jpg")' }}
               ></div>
               <div className="absolute bottom-0 right-0 bg-primary text-white rounded-full p-1.5 border-4 border-white">
                 <CheckCircle size={20} className="fill-white text-primary" />
@@ -24,10 +24,10 @@ const Instructor: React.FC = () => {
             </div>
 
             <div className="text-center md:text-right flex-1">
-              <h3 className="text-2xl font-bold text-[#171412] mb-2">أ. أحمد الصالح</h3>
-              <p className="text-primary font-medium text-lg mb-4">مدير شركة تغذية رائدة في الكويت</p>
+              <h3 className="text-2xl font-bold text-[#171412] mb-2">أ. نريمان</h3>
+              <p className="text-primary font-medium text-lg mb-4">أخصائية تغذية معتمدة</p>
               <p className="text-[#5c4a3d] mb-8 leading-relaxed">
-                خبير متخصص في التغذية السريرية والرياضية، يقدم خلاصة تجاربه العملية من واقع العيادات والمراكز المتخصصة، وليس مجرد نظريات أكاديمية.
+                أخصائية تغذية متخصصة تقدم خلاصة خبرتها العملية من واقع العيادات والمراكز المتخصصة، لمساعدتك على تحقيق أهدافك الصحية والتغذوية.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
